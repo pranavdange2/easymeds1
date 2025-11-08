@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: med-scraper-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers=2 --threads=4 --timeout=120
+    autoDeploy: true
+    envVars:
+      - key: FRONTEND_ORIGIN
+        value: "*"
+    healthCheckPath: /health
+    plan: free
